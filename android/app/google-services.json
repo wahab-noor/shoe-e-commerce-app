@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "699290197181",
+    "project_id": "authentication-63717",
+    "storage_bucket": "authentication-63717.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699290197181:android:a2a5f035fed230feca2bd4",
+        "android_client_info": {
+          "package_name": "com.example.authentication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTsNbO7G6oQW-sF53WRKp29D6GKAfImr8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699290197181:android:8083d1915fc96f16ca2bd4",
+        "android_client_info": {
+          "package_name": "com.example.shoe_ecommerce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTsNbO7G6oQW-sF53WRKp29D6GKAfImr8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
