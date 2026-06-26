@@ -1,8 +1,7 @@
 {
-  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!assets|canvaskit|icons|favicon\\.png|flutter\\.js|flutter_bootstrap\\.js|main\\.dart\\.js).*)",
+      "source": "/((?!assets/|canvaskit/|icons/|flutter\\.js|flutter_bootstrap\\.js|main\\.dart\\.js|AssetManifest\\.json|FontManifest\\.json|version\\.json|manifest\\.json).*)",
       "destination": "/index.html"
     }
   ]
