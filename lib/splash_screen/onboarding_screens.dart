@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shoe_ecommerce/Screens/navigation_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shoe_ecommerce/authentication/sign_up.dart';
 import 'package:shoe_ecommerce/component/custom_button.dart';
 import 'package:shoe_ecommerce/splash_screen/splash_model.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -13,27 +14,23 @@ class OnboardingScreens extends StatefulWidget {
 
 class _OnboardingScreensState extends State<OnboardingScreens> {
   int currentPage = 0;
-  //Timer? _timer;
   final _pageController = PageController();
 
   @override
-  void initState() {
-    super.initState();
-    //startAutoNextPage();
-  }
-
-  // void startAutoNextPage() { … }
-
-  @override
   void dispose() {
-    //_timer?.cancel();
     _pageController.dispose();
     super.dispose();
   }
 
+  // 👇 Function to mark onboarding as completed
+  Future<void> _completeOnboarding() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('hasSeenOnboarding', true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final buttonName = currentPage == 0 ? 'Get Started' : 'Next';
+    final buttonName = currentPage < 2 ? 'Next' : 'Get Started';
 
     return Scaffold(
       backgroundColor: const Color(0xff1b2631),
@@ -62,17 +59,21 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                   subTitle: 'Smart, Gorgeous & Fashionable\nCollection',
                 ),
                 Stack(
-                  children:[
+                  children: [
                     ShoeContainer(
-                    imagePath: 'images/shoe2.png',
-                    title: 'Follow Latest\nStyle Shoes',
-                    subTitle: 'There Are Many Beautiful And\nAttractive Plants To Your Room',
-                  ),
+                      imagePath: 'images/shoe2.png',
+                      title: 'Follow Latest\nStyle Shoes',
+                      subTitle: 'There Are Many Beautiful And\nAttractive Plants To Your Room',
+                    ),
                     Positioned(
                       top: 90,
-                        left: 280,
-                        child: Image(height: 125,image: AssetImage('images/shoe22.png')))
-                  ]
+                      left: 280,
+                      child: Image(
+                        height: 125,
+                        image: AssetImage('images/shoe22.png'),
+                      ),
+                    ),
+                  ],
                 ),
                 ShoeContainer(
                   imagePath: 'images/shoe3.png',
@@ -89,7 +90,6 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                 SmoothPageIndicator(
                   controller: _pageController,
                   count: 3,
-                  axisDirection: Axis.horizontal,
                   effect: const ExpandingDotsEffect(
                     spacing: 8.0,
                     radius: 4.0,
@@ -102,19 +102,22 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
                 ),
                 const Spacer(),
                 InkWell(
-                  onTap: () {
+                  onTap: () async {
                     if (currentPage < 2) {
+                      // Go to next page
                       _pageController.nextPage(
                         duration: const Duration(milliseconds: 600),
                         curve: Curves.easeInOut,
                       );
                     } else {
+                      // ✅ Mark onboarding as complete
+                      await _completeOnboarding();
+
+                      // ✅ Navigate to Auth Screen
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const NavigationPage(
-                            
-                          ),
+                          builder: (context) => const SignUpScreen(),
                         ),
                       );
                     }

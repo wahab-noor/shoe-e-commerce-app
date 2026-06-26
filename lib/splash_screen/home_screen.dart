@@ -1,8 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shoe_ecommerce/Screens/men_shoes.dart';
 import 'package:shoe_ecommerce/Screens/see_all.dart';
+import 'package:shoe_ecommerce/authentication/sign_in.dart';
 import 'package:shoe_ecommerce/component/appbar.dart';
 import 'package:shoe_ecommerce/component/drawer.dart';
 import 'package:shoe_ecommerce/model/best_seller.dart';
@@ -17,6 +19,23 @@ class Home2Screen extends StatefulWidget {
 }
 
 class _Home2ScreenState extends State<Home2Screen> {
+  FirebaseAuth auth = FirebaseAuth.instance;
+
+  void logout() async {
+    try {
+      await auth.signOut();
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => SignInScreen()),
+            (value) => false,
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
+  }
+
   int isSelectedIndex = 0;
   @override
   Widget build(BuildContext context) {

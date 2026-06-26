@@ -1,45 +1,44 @@
 {
   "project_info": {
-    "project_number": "699290197181",
-    "project_id": "authentication-63717",
-    "storage_bucket": "authentication-63717.firebasestorage.app"
+    "project_number": "847077248487",
+    "project_id": "e-commerce-75b9f",
+    "storage_bucket": "e-commerce-75b9f.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:699290197181:android:a2a5f035fed230feca2bd4",
-        "android_client_info": {
-          "package_name": "com.example.authentication"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBTsNbO7G6oQW-sF53WRKp29D6GKAfImr8"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:699290197181:android:8083d1915fc96f16ca2bd4",
+        "mobilesdk_app_id": "1:847077248487:android:2a84da069487f480298142",
         "android_client_info": {
           "package_name": "com.example.shoe_ecommerce"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "847077248487-f3qjt49ndvupk9a323feluo4m92ufq1c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.shoe_ecommerce",
+            "certificate_hash": "b136efd7f87708a1c3a7229f6c8ec7b1023fc01e"
+          }
+        },
+        {
+          "client_id": "847077248487-r336halhs0gjmknvusl53dlffrp16ssp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBTsNbO7G6oQW-sF53WRKp29D6GKAfImr8"
+          "current_key": "AIzaSyB7G094jFIJwpxNLtqGPoRcp_WsTK_BLu0"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "847077248487-r336halhs0gjmknvusl53dlffrp16ssp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

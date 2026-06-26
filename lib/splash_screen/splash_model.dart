@@ -8,7 +8,8 @@ class ShoeContainer extends StatelessWidget {
   const ShoeContainer({super.key,
   required this.imagePath,
   required this.title,
-  required this.subTitle});
+  required this.subTitle
+  });
 
   @override
   Widget build(BuildContext context) {

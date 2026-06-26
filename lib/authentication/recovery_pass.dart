@@ -1,8 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shoe_ecommerce/authentication/sign_in.dart';
 import 'package:shoe_ecommerce/component/my_button.dart';
 import 'package:shoe_ecommerce/model/textfeild_model.dart';
+import 'package:shoe_ecommerce/splash_screen/home_screen.dart';
 
 class RecoveryPass extends StatefulWidget {
   const RecoveryPass({super.key});
@@ -12,17 +13,47 @@ class RecoveryPass extends StatefulWidget {
 }
 
 class _RecoveryPassState extends State<RecoveryPass> {
+  TextEditingController email = TextEditingController();
+  FirebaseAuth auth = FirebaseAuth.instance;
+  bool loading = false;
+
+  void recoveryPassword() async {
+    setState(() {
+      loading = true;
+    });
+    try {
+      await auth.sendPasswordResetEmail(email: email.text);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Please check your email'),
+          backgroundColor: Colors.blue,
+        ),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      setState(() {
+        loading = false;
+      });
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xff1b2631),
-      body: Column(
+      body: loading ? Center(
+        child: CircularProgressIndicator(color: Color(0xffffffff),),) :
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal:15.0,vertical: 15),
               child: InkWell(
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => HomeScreen())),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => Home2Screen())),
                 child: Container(
                   height: 44,
                   width: 44,
@@ -64,6 +95,7 @@ class _RecoveryPassState extends State<RecoveryPass> {
           Padding(
             padding: const EdgeInsets.all(15.0),
             child: TextFormField(
+              controller: email,
               cursorColor: const Color(0xffFFFFFF),
               cursorHeight: 25,
               decoration: fieldDecoration(
@@ -73,7 +105,13 @@ class _RecoveryPassState extends State<RecoveryPass> {
             ),
           ),
            SizedBox(height: 25,),
-          myButton(buttonName: 'Continue',buttonWidth: double.maxFinite)
+          myButton(
+              buttonName: 'Continue',
+              buttonWidth: double.maxFinite,
+              onTap: () {
+                recoveryPassword();
+              }
+          )
         ],
       ),
     );

@@ -1,27 +1,33 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shoe_ecommerce/authentication/sign_up.dart';
+import 'package:shoe_ecommerce/firebase_options.dart';
 import 'package:shoe_ecommerce/model/best_seller.dart';
 import 'package:shoe_ecommerce/model/dark_theme_provider.dart';
 import 'package:shoe_ecommerce/model/fav_shoe_model.dart';
 import 'package:shoe_ecommerce/model/switch_provider.dart';
+import 'package:shoe_ecommerce/splash_screen/home_screen.dart';
 import 'package:shoe_ecommerce/splash_screen/onboarding_screens.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
-    options: const FirebaseOptions(
-      apiKey: 'AIzaSyBTsNbO7G6oQW-sF53WRKp29D6GKAfImr8',
-      appId: '1:699290197181:android:8083d1915fc96f16ca2bd4',
-      messagingSenderId: '699290197181',
-      projectId: 'authentication-63717',
-    ),
+    options: DefaultFirebaseOptions.currentPlatform,
   );
-  runApp(const MyApp());
+
+  // Check onboarding status
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  bool hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
+
+  runApp(MyApp(hasSeenOnboarding: hasSeenOnboarding));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool hasSeenOnboarding;
+  const MyApp({super.key, required this.hasSeenOnboarding});
 
   @override
   Widget build(BuildContext context) {
@@ -36,14 +42,28 @@ class MyApp extends StatelessWidget {
         builder: (context, themeProvider, child) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: ThemeData.light(), // define your light theme
-            darkTheme: ThemeData.dark(), // define your dark theme
-            themeMode: themeProvider.isDark ? ThemeMode.dark : ThemeMode.light,
-            home: const OnboardingScreens(),
+            // theme: ThemeData.light(),
+            // darkTheme: ThemeData.dark(),
+            // themeMode: themeProvider.isDark ? ThemeMode.dark : ThemeMode.light,
+            home: _getInitialScreen(hasSeenOnboarding),
           );
         },
       ),
     );
   }
-}
 
+  /// Decide which screen to show first
+  Widget _getInitialScreen(bool hasSeenOnboarding) {
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (!hasSeenOnboarding) {
+      return const OnboardingScreens();
+    }
+
+    if (user == null) {
+      return const SignUpScreen();
+    }
+
+    return const Home2Screen(); // or HomeScreen if that's your actual home
+  }
+}
